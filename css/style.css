@@ -1,0 +1,71 @@
+/* ====== Smooth Scroll ====== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ====== Reveal Animation ====== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== Stagger: each child reveals with delay ====== */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ====== Image Hover Effect ====== */
+img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s ease;
+}
+
+img:hover {
+  filter: brightness(1.05);
+}
+
+/* ====== Selection ====== */
+::selection {
+  background: #e8ddd0;
+  color: #3d3d3d;
+}
+
+/* ====== Focus Ring ====== */
+a:focus-visible {
+  outline: 2px solid #b8a08e;
+  outline-offset: 2px;
+}
+
+/* ====== Reduced Motion ====== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  img {
+    transition: none;
+  }
+  .animate-float,
+  .animate-shimmer {
+    animation: none;
+  }
+}
+
+/* ====== Mobile refinements ====== */
+@media (max-width: 640px) {
+  .reveal:nth-child(2),
+  .reveal:nth-child(3),
+  .reveal:nth-child(4) {
+    transition-delay: 0s;
+  }
+}
